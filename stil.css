@@ -1,0 +1,267 @@
+/* ============================================================
+   STIL: wie die Kniffkiste aussieht
+   ------------------------------------------------------------
+   Rot  = die Kiste und alles, was man antippen kann
+   Blau = Kunststoffteile in den Zeichnungen
+   Gelb = nur Sicherheit, nirgends sonst
+   ============================================================ */
+
+/* Farben für hell */
+:root {
+  color-scheme: light;
+  --kiste: #c22a1c;  --kiste-dunkel: #8f1a10;  --auf-kiste: #fff;
+  --griff: #2b2f33;  --griff-licht: #6b7379;
+  --blatt: #fff;     --grund: #dde4e8;         --linie: #b9c3c9;
+  --tinte: #1a1d20;  --leise: #4b555c;
+  --link: #b32316;   --gut: #0f5c94;
+  --warnflaeche: #fff0b8;
+  --teil: #2f78bd;   --teil-dunkel: #1d5288;   --teil-licht: #6faee2;
+  --glanz: #d9eeff;  --silber: #e9f1f6;        --schatten: #c2ccd2;
+  --natur: #efe6d2;  --natur-dunkel: #cdbf9f;  --natur-licht: #fbf6ea;
+  --stahl: #8d9aa3;  --schmelze: #d9481c;      --luft: #f4f8fa;  --wasser: #1c8fd1;
+}
+/* Farben für dunkel: einmal nach Geräteeinstellung, einmal fest gewählt */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) {
+    color-scheme: dark;
+    --kiste: #a82417;  --kiste-dunkel: #6d140c;  --griff: #0c0e10;  --griff-licht: #59626a;
+    --blatt: #16191c;  --grund: #2a3238;         --linie: #46525a;
+    --tinte: #f3f5f6;  --leise: #b8c3ca;
+    --link: #ff9a8a;   --gut: #8cc8f5;
+    --warnflaeche: #3d3410;
+    --teil: #4a92d6;   --teil-dunkel: #2b639b;   --teil-licht: #86bfee;
+    --schatten: #1d2327;
+    --natur: #d9cfb8;  --natur-dunkel: #ab9e80;  --natur-licht: #efe8d8;
+    --stahl: #65727b;  --luft: #dfe7eb;
+  }
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --kiste: #a82417;  --kiste-dunkel: #6d140c;  --griff: #0c0e10;  --griff-licht: #59626a;
+  --blatt: #16191c;  --grund: #2a3238;         --linie: #46525a;
+  --tinte: #f3f5f6;  --leise: #b8c3ca;
+  --link: #ff9a8a;   --gut: #8cc8f5;
+  --warnflaeche: #3d3410;
+  --teil: #4a92d6;   --teil-dunkel: #2b639b;   --teil-licht: #86bfee;
+  --schatten: #1d2327;
+  --natur: #d9cfb8;  --natur-dunkel: #ab9e80;  --natur-licht: #efe8d8;
+  --stahl: #65727b;  --luft: #dfe7eb;
+}
+
+/* --rand: Abstand vom Bildschirmrand. Auf großen Bildschirmen wächst er mit,
+   damit der Inhalt in der Mitte bleibt und nie zu breit wird. */
+:root { --rand: max(16px, 3vw, calc(50vw - 590px)); }
+
+* { box-sizing: border-box; min-width: 0; -webkit-tap-highlight-color: transparent; }
+html { scroll-padding-top: 16px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--blatt); color: var(--tinte); font: 500 17px/1.5 Barlow, "Helvetica Neue", Arial, sans-serif; overflow-x: clip; }
+h1, h2, h3, .name, .karte b { font-family: "Barlow Semi Condensed", Barlow, Arial, sans-serif; font-weight: 700; line-height: 1.1; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(32px, 5vw, 48px); }
+h2 { font-size: 27px; }
+h3 { font-size: 20px; }
+p { margin: 0; max-width: 64ch; }
+ul, ol { list-style: none; margin: 0; padding: 0; }
+b { font-weight: 700; }
+main { outline: 0; padding: 0 var(--rand) 40px; }
+:focus-visible { outline: 4px solid var(--gut); outline-offset: 3px; }
+main:focus-visible, #loesung:focus { outline: 0; }
+
+/* ---------- Deckel ---------- */
+.deckel { position: relative; background: var(--kiste); color: var(--auf-kiste); border-bottom: 10px solid var(--kiste-dunkel); overflow: visible; }
+.deckel .innen { padding: 18px var(--rand) 20px; }
+.name { font-size: 34px; line-height: 1; }
+.unter { font-size: 16px; margin-top: 4px; }
+.griff { position: absolute; right: 17%; bottom: 0; width: clamp(112px, 22vw, 200px); display: block; }
+.schnalle { position: absolute; bottom: -22px; width: 34px; height: 30px; border-radius: 3px; background: linear-gradient(#dfe5e9 0 45%, #9aa6ae 45%); border: 2px solid var(--griff); z-index: 1; }
+.schnalle.links { left: var(--rand); } .schnalle.rechts { right: var(--rand); }
+
+/* ---------- Übersicht ---------- */
+.kopfzeile { padding: 40px 0 6px; }
+/* Das Suchfeld klebt oben fest, damit man es beim Scrollen nicht verliert */
+.suche { position: sticky; top: 0; z-index: 2; margin: 0 calc(-1 * var(--rand)); padding: 8px var(--rand); background: var(--blatt); }
+.feld { display: flex; align-items: center; height: 64px; border: 3px solid var(--tinte); border-radius: 10px; background: var(--blatt); padding-left: 16px; }
+.feld:focus-within { border-color: var(--gut); box-shadow: 0 0 0 3px var(--gut); }
+.feld input { flex: 1; height: 100%; border: 0; outline: 0; background: none; color: inherit; font: 500 20px Barlow, Arial, sans-serif; padding: 0 12px; }
+.feld input::placeholder { color: var(--leise); opacity: 1; }
+.feld button { width: 60px; height: 58px; flex: none; display: grid; place-items: center; border: 0; background: none; color: inherit; cursor: pointer; border-radius: 7px; }
+.vorschlaege { display: flex; flex-wrap: wrap; gap: 10px; padding: 8px 0 4px; }
+.vorschlaege button { min-height: 52px; padding: 8px 18px; font: 700 17px Barlow, Arial, sans-serif; color: var(--tinte); background: var(--grund); border: 0; border-radius: 10px; cursor: pointer; touch-action: manipulation; }
+.vorschlaege button:active { background: var(--linie); }
+[hidden] { display: none !important; }
+.anzahl { padding: 12px 0 18px; color: var(--leise); overflow-wrap: anywhere; }
+.leer { display: grid; gap: 18px; justify-items: start; padding-bottom: 40px; }
+.passt { padding: 8px 12px; border-radius: 8px; background: var(--grund); font-size: 16px; }
+mark { background: none; color: inherit; font-weight: 700; text-decoration: underline; text-decoration-color: var(--gut); text-decoration-thickness: 3px; text-underline-offset: 3px; }
+.kiste { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+.karte { display: flex; flex-direction: column; height: 100%; color: inherit; text-decoration: none; background: var(--blatt); border: 2px solid var(--linie); border-radius: 10px; overflow: hidden; }
+.karte:hover { border-color: var(--kiste); }
+.karte:active { border-color: var(--kiste); transform: translateY(2px); }
+.karte b { font-size: 25px; }
+.karte .text { display: grid; gap: 6px; padding: 14px 16px 16px; align-content: start; flex: 1; }
+.fehlerbild { display: block; width: 100%; background: var(--grund); }
+.karte .fehlerbild { height: clamp(170px, 46vw, 230px); }
+svg text { font: 700 15px Barlow, Arial, sans-serif; fill: var(--tinte); }
+svg .auf-luft { fill: #1a1d20; } svg .auf-schmelze { fill: #fff; }
+/* Trefferliste am Handy: kleines Bild links, damit mehrere Treffer auf den Schirm passen */
+@media (max-width: 639px) {
+  .treffer .karte { flex-direction: row; }
+  .treffer .karte .fehlerbild { width: 34%; height: auto; flex: none; padding: 6px; }
+  .treffer .marke { display: none; }
+  .treffer .karte b { font-size: 22px; }
+}
+.fuss { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 4px; }
+.status { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; font-size: 15px; color: var(--leise); }
+.status.gut { color: var(--gut); }
+.beispiel { font-size: 15px; font-weight: 700; padding: 1px 9px; border-radius: 4px; background: var(--grund); }
+.weiter { font-size: 15px; margin-top: 4px; }
+.zeichen { width: 20px; height: 20px; flex: none; }
+.balken { display: block; height: 14px; border-radius: 7px; background: var(--grund); overflow: hidden; }
+.balken i { display: block; height: 100%; background: var(--gut); border-radius: 7px; transition: width .25s; }
+
+/* ---------- Einzelne Karte ---------- */
+article { display: grid; gap: 40px; }
+.oben { display: grid; gap: 20px; }
+.bildflaeche { background: var(--grund); margin: 0 calc(-1 * var(--rand)); padding-top: 22px; }
+.bildflaeche .fehlerbild { max-height: 340px; }
+.vorstellung { display: grid; gap: 10px; align-content: start; }
+.problem { font-size: 20px; line-height: 1.4; }
+.vorstellung h2 { margin-top: 16px; }
+.symptome { display: grid; gap: 8px; }
+.symptome li { padding-left: 26px; position: relative; }
+.symptome li::before { content: ""; position: absolute; left: 2px; top: .42em; width: 12px; height: 12px; border-radius: 4px; background: var(--teil); }
+section { display: grid; gap: 16px; align-content: start; }
+
+.ursachen { display: grid; border-top: 2px solid var(--linie); }
+.ursachen li { display: grid; gap: 2px; padding: 14px 0; border-bottom: 2px solid var(--linie); }
+.ursachen b { font-size: 19px; line-height: 1.3; }
+.ursachen li > span:last-child { color: var(--leise); }
+.wo { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: var(--gut); }
+
+.sicherheit { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 14px; background: var(--warnflaeche); border: 3px solid #ffc400; border-radius: 10px; padding: 16px; }
+.sicherheit div { display: grid; gap: 8px; overflow-wrap: break-word; }
+.vorher, .ablauf { display: grid; gap: 16px; align-content: start; }
+.warnzeichen { width: 60px; }
+.regel { font-weight: 700; }
+#fortschritt { display: grid; gap: 6px; font-weight: 700; }
+.schritte { display: grid; gap: 12px; }
+.schritte label { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 14px; align-items: start; padding: 14px; border: 2px solid var(--linie); border-radius: 10px; cursor: pointer; }
+.schritte input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.schritte b { display: block; font-size: 19px; line-height: 1.3; }
+.schritte b + span { display: block; color: var(--leise); margin-top: 3px; }
+.kasten { width: 48px; height: 48px; border: 3px solid var(--leise); border-radius: 8px; display: grid; place-items: center; color: transparent; }
+.kasten .zeichen { width: 32px; height: 32px; }
+.schritte input:checked + .kasten { background: var(--gut); border-color: var(--gut); color: var(--blatt); }
+.schritte label:has(input:checked) { background: var(--grund); }
+.schritte label:has(input:focus-visible) { outline: 4px solid var(--gut); outline-offset: 3px; }
+
+.warum { background: var(--grund); margin: 0 calc(-1 * var(--rand)); padding: 28px var(--rand); gap: 22px; }
+.warum > div { display: grid; gap: 14px; align-content: start; }
+.merksatz { font-size: 21px; line-height: 1.35; font-weight: 700; }
+figure { margin: 0; background: var(--blatt); border-radius: 10px; padding: 16px 12px; }
+figure svg { display: block; width: 100%; }
+figcaption { font-size: 16px; color: var(--leise); margin-top: 8px; }
+
+.knopf { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 60px; padding: 10px 22px; font: 700 19px/1.2 Barlow, Arial, sans-serif; color: var(--auf-kiste); background: var(--kiste); border: 2px solid var(--kiste); border-radius: 10px; text-decoration: none; cursor: pointer; touch-action: manipulation; }
+.knopf.hell { color: var(--link); background: var(--blatt); border-color: var(--link); }
+.knopf:active { transform: translateY(2px); }
+.knoepfe { display: flex; flex-wrap: wrap; gap: 12px; }
+.klein { font-size: 15px; color: var(--leise); }
+.klein a { color: var(--link); }
+
+/* Knopfleiste: bleibt unten, damit der Daumen sie erreicht */
+.leiste { position: sticky; bottom: 0; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 32px calc(-1 * var(--rand)) -40px; padding: 10px var(--rand) calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--blatt); border-top: 2px solid var(--linie); }
+.leiste .knopf { padding: 8px 10px; }
+.hinweis { padding: 24px; }
+
+/* ---------- Meldungen ---------- */
+.meldung { display: grid; gap: 12px; justify-items: start; margin: 14px 0 0; padding: 14px 16px; border-radius: 10px; background: var(--grund); }
+.melder { position: fixed; z-index: 3; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom, 0px)); translate: -50% 20px; width: max-content; max-width: calc(100vw - 32px); padding: 14px 20px; border-radius: 10px; font-weight: 700; color: var(--blatt); background: var(--tinte); opacity: 0; visibility: hidden; transition: opacity .2s, translate .2s, visibility .2s; }
+.melder.da { opacity: 1; visibility: visible; translate: -50% 0; }
+.textknopf { justify-self: start; min-height: 52px; padding: 0; border: 0; background: none; color: var(--link); font: 700 17px Barlow, Arial, sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; text-align: left; }
+.fussnote { padding-top: 20px; }
+.fussnote .textknopf { display: inline-flex; align-items: center; }
+.vollstaendig { display: grid; gap: 12px; justify-items: start; margin-top: 14px; }
+.vollstaendig .balken { width: 100%; }
+.absatz { white-space: pre-line; }
+.fehlt { font-weight: 700; color: var(--link); }
+.knopf:disabled { opacity: .5; cursor: default; }
+
+/* ---------- Erfassen ---------- */
+.erfassen, .spalte { display: grid; gap: 34px; align-content: start; }
+.regelzeile { margin-top: 10px; }
+.erfassen .kopfzeile { padding-bottom: 0; }
+.erfassen .meldung { margin: 0; }
+.erfassen label { font-weight: 500; }
+.erfassen h2 label { font-weight: 700; }
+.erfassen input, .erfassen textarea { width: 100%; min-height: 60px; padding: 14px 16px; font: 500 19px/1.4 Barlow, Arial, sans-serif; color: inherit; background: var(--blatt); border: 3px solid var(--leise); border-radius: 10px; field-sizing: content; resize: vertical; }
+.erfassen input { field-sizing: fixed; }
+.erfassen :is(input, textarea)::placeholder { color: var(--leise); opacity: 1; }
+.erfassen :is(input, textarea):focus { outline: 0; border-color: var(--gut); box-shadow: 0 0 0 3px var(--gut); }
+.wahlen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.wahl { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 96px; padding: 10px 4px; font: 700 15px/1.2 Barlow, Arial, sans-serif; color: var(--tinte); background: var(--grund); border: 3px solid var(--grund); border-radius: 10px; cursor: pointer; touch-action: manipulation; overflow-wrap: break-word; }
+.wahl span { max-width: 100%; }
+.wahl .zeichen { width: 38px; height: 38px; }
+.wahl[aria-pressed=true] { background: var(--gut); border-color: var(--gut); color: var(--blatt); }
+.gefahr, .zeilen .wahlen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.gefahr .wahl, .zeilen .wahl { min-height: 60px; font-size: 17px; }
+.zeilen .wahl { flex-direction: row; }
+.zeilen .wahl .zeichen { width: 22px; height: 22px; }
+.zeilen { display: grid; gap: 12px; }
+.zeilen li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
+#schritte { counter-reset: schritt; }
+#schritte li { grid-template-columns: 34px minmax(0, 1fr) auto; counter-increment: schritt; }
+#schritte li::before { content: counter(schritt); font: 700 27px/60px "Barlow Semi Condensed", Barlow, Arial, sans-serif; color: var(--gut); }
+#ursachen li { padding-bottom: 20px; border-bottom: 2px solid var(--linie); }
+#ursachen li > input:not(:first-child), #ursachen .wahlen { grid-column: 1 / -1; }
+#schritte li:not(:has(.weg)) { grid-template-columns: 34px minmax(0, 1fr); }
+.weg { width: 60px; height: 60px; display: grid; place-items: center; color: inherit; background: var(--grund); border: 0; border-radius: 10px; cursor: pointer; }
+.erfassen section > .knopf { justify-self: start; }
+details { border-top: 2px solid var(--linie); }
+summary { display: flex; align-items: center; gap: 12px; min-height: 64px; font-weight: 700; font-size: 19px; color: var(--link); cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+details[open] summary .zeichen { rotate: 180deg; }
+.mehrfelder { display: grid; gap: 34px; padding: 10px 0 20px; }
+/* Der Speichern-Knopf füllt sich mit jeder beantworteten Frage */
+#speichern { position: relative; overflow: hidden; color: var(--tinte); background: var(--grund); border-color: var(--linie); }
+#speichern .stand { position: absolute; inset: 0 auto 0 0; background: var(--linie); transition: width .25s; }
+#speichern .inhalt { position: relative; display: inline-flex; align-items: center; gap: 10px; }
+#speichern.bereit { color: var(--auf-kiste); border-color: var(--kiste); }
+#speichern.bereit .stand { background: var(--kiste); }
+
+/* ---------- Sichern ---------- */
+.sichern { display: grid; gap: 40px; padding-top: 24px; }
+.versteckt { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.knopf:has(+ .versteckt:focus-visible) { outline: 4px solid var(--gut); outline-offset: 3px; }
+.folge { display: grid; gap: 10px; list-style: decimal; padding-left: 26px; }
+.folge li::marker { font-weight: 700; color: var(--gut); }
+
+/* ---------- Mehr Platz: Tablet und PC ---------- */
+@media (min-width: 640px) {
+  .kiste { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .erste-gross li:first-child { grid-column: span 2; }
+  .karte .fehlerbild { height: 190px; }
+  .erste-gross li:first-child .fehlerbild { height: 250px; }
+}
+@media (min-width: 900px) {
+  .oben, .warum { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+  .bildflaeche { margin-right: 0; align-self: stretch; display: grid; align-items: center; }
+  .vorstellung { padding: 44px 0 0; }
+  .ursachen { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+  #loesung { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 40px; }
+  #loesung h2 { grid-column: span 2; }
+  .leiste { grid-template-columns: 240px 240px; }
+  .sichern { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sichern .breit { grid-column: span 2; }
+  .erfassen, .mehrfelder { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; }
+  .erfassen > :not(.spalte) { grid-column: span 2; }
+  .wahlen:not(.gefahr, .zeilen .wahlen) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 1000px) {
+  .kiste { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .erste-gross li:first-child .fehlerbild, .karte .fehlerbild { height: 220px; }
+}
+@media (max-width: 350px) {
+  .unter { max-width: 130px; }
+  .sicherheit { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

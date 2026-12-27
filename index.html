@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Kniffkiste</title>
+<meta name="claude:search" content="Kniffkiste, eine Sammlung von Karten mit praktischem Erfahrungswissen aus Handwerk und Industrie. Ein Suchfeld findet Symptome auch bei Tippfehlern. Fünf Beispielkarten zeigen Spritzgussfehler mit Zeichnung, Ursachen, Sicherheitshinweis, abhakbaren Lösungsschritten und Erklärung. Eigene Kniffe schreibt man in einem Formular mit großen Symbolknöpfen auf und sichert sie als Datei. Geht auch ohne Internet. Rote Werkzeugkiste als Kopf, große Knöpfe fürs Handy.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Für den Home-Bildschirm: Name, Symbol und Farbe der App -->
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="symbole/symbol-192.png">
+<link rel="apple-touch-icon" href="symbole/symbol-180.png">
+<meta name="apple-mobile-web-app-title" content="Kniffkiste">
+<meta name="theme-color" content="#c22a1c" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#a82417" media="(prefers-color-scheme: dark)">
+<!-- Bitte an Suchmaschinen: nicht aufnehmen -->
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="schriften.css">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+
+<!-- Der rote Deckel der Kiste. Er ist auf jeder Ansicht gleich. -->
+<header class="deckel">
+  <svg class="griff" viewBox="0 0 220 60" aria-hidden="true">
+    <path d="M18 60V30Q18 8 40 8H180Q202 8 202 30V60" fill="none" stroke="var(--griff)" stroke-width="16"/>
+    <path d="M18 60V30Q18 8 40 8H180Q202 8 202 30" fill="none" stroke="var(--griff-licht)" stroke-width="4" transform="translate(-4 -4)"/>
+  </svg>
+  <div class="innen">
+    <p class="name">Kniffkiste</p>
+    <p class="unter">Praxiswissen auf Karten</p>
+  </div>
+  <i class="schnalle links"></i><i class="schnalle rechts"></i>
+</header>
+
+<!-- Hier hinein zeichnet app.js entweder die Übersicht oder eine einzelne Karte. -->
+<main id="inhalt" tabindex="-1"></main>
+
+<noscript><p class="hinweis">Die Kniffkiste braucht JavaScript. Bitte schalte es im Browser ein.</p></noscript>
+
+<!-- Kurze Meldungen wie "Gespeichert" -->
+<div class="melder" id="melder" role="status"></div>
+
+<!-- Reihenfolge ist wichtig: erst Wissen, Bilder und Regeln, dann die Daten, zuletzt das Programm. -->
+<script src="kniffe.js"></script>
+<script src="bilder.js"></script>
+<script src="regeln.js"></script>
+<script src="daten.js"></script>
+<script src="suche.js"></script>
+<script src="formular.js"></script>
+<script src="offline.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- App-Symbol: die rote Kiste von vorn. Die PNG-Dateien daneben sind Bilder hiervon. -->
+  <rect width="512" height="512" fill="#c22a1c"/>
+  <path d="M0 262H512V512H0Z" fill="#a82417"/>
+  <path d="M0 246H512V278H0Z" fill="#8f1a10"/>
+  <path d="M158 246V168Q158 116 210 116H302Q354 116 354 168V246" fill="none" stroke="#2b2f33" stroke-width="42"/>
+  <path d="M150 240V168Q150 108 210 108H302" fill="none" stroke="#6b7379" stroke-width="9" stroke-linecap="round"/>
+  <g stroke="#2b2f33" stroke-width="8">
+    <rect x="84" y="222" width="76" height="92" rx="9" fill="#e6ecef"/><rect x="352" y="222" width="76" height="92" rx="9" fill="#e6ecef"/>
+  </g>
+  <path d="M88 272H156V310H88ZM356 272H424V310H356Z" fill="#9aa6ae"/>
+  <path d="M196 366L240 410L322 318" fill="none" stroke="#fff" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

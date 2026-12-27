@@ -1,0 +1,14 @@
+/* Prüft die Speicherwege: Vorschau, Teilen-Menü und Erinnerung im Browser. Aufruf: node tests/browser/sichern.js (braucht Playwright) */
+const BILDER=require('path').join(require('os').tmpdir(),'kniffkiste-bilder');require('fs').mkdirSync(BILDER,{recursive:true});
+const {chromium,devices}=require('playwright');const U=require('url').pathToFileURL(require('path').join(__dirname,'../../index.html')).href+'#sichern';let bad=0;const ok=(n,c,x='')=>{if(!c)bad++;console.log((c?'OK   ':'FEHLER ')+n,x)};
+(async()=>{const b=await chromium.launch();const ip={...devices['iPhone 13'],defaultBrowserType:undefined};
+const lauf=async(init,arg)=>{const c=await b.newContext(ip);const p=await c.newPage();await p.addInitScript(()=>{if(!localStorage.getItem('kniffkiste.v1'))localStorage.setItem('kniffkiste.v1',JSON.stringify({eigene:[{id:'k-test-1',titel:'T',symptome:['S'],schritte:[{tun:'X',achte:''}],geaendert:new Date().toISOString(),erstellt:new Date().toISOString()}],geholfen:{},erledigt:{},ungesichert:6}))});await p.addInitScript(init,arg);await p.goto(U);return p};
+let p=await lauf(()=>{window.gespeichert=[];window.claude={use:async n=>({save:async r=>{gespeichert.push(r);return{status:'saved'}}})}});
+await p.tap('#export');await p.waitForTimeout(200);let g=await p.evaluate(()=>gespeichert);ok('Vorschau: Datei übergeben',g.length===1&&g[0].filename.endsWith('.json')&&JSON.parse(g[0].data).kniffe.length===1);ok('vermerkt',(await p.textContent('.sichern')).includes('zuletzt gesichert'));
+p=await lauf(()=>{window.claude={use:async n=>({save:async()=>{throw{code:'declined'}}})}});await p.tap('#export');await p.waitForTimeout(200);ok('Vorschau: abgelehnt',(await p.textContent('#melder'))==='Nicht gesichert'&&(await p.textContent('.sichern')).includes('noch nie'));
+p=await lauf(()=>{window.claude={use:async n=>null}});await p.tap('#export');await p.waitForTimeout(200);ok('Vorschau: nicht verfügbar',(await p.textContent('#melder')).includes('direkt im Browser')&&(await p.textContent('.sichern')).includes('noch nie'));
+const teilen=f=>{window.geteilt=[];navigator.canShare=()=>true;navigator.share=async d=>{if(f)throw Object.assign(new Error(),{name:f});geteilt.push(d.files[0].name)}};
+p=await lauf(teilen,'');await p.tap('#export');await p.waitForTimeout(200);ok('iPhone: Teilen-Menü',(await p.evaluate(()=>geteilt)).length===1&&(await p.textContent('.sichern')).includes('zuletzt gesichert'));
+p=await lauf(teilen,'AbortError');await p.tap('#export');await p.waitForTimeout(200);ok('iPhone: Teilen abgebrochen',(await p.textContent('#melder'))==='Nicht gesichert');
+await p.goto(U.replace('#sichern',''));ok('Erinnerung nach 6 Änderungen',(await p.textContent('.meldung')).includes('nur auf diesem Gerät'));await p.screenshot({path:BILDER+'/erinnerung.png'});
+await b.close();console.log(bad?bad+' Fehler':'ALLES OK')})();
