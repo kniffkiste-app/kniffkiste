@@ -50,7 +50,7 @@
 
 /* --rand: Abstand vom Bildschirmrand. Auf großen Bildschirmen wächst er mit,
    damit der Inhalt in der Mitte bleibt und nie zu breit wird. */
-:root { --rand: max(16px, 3vw, calc(50vw - 590px)); }
+:root { --rand: max(16px, 3vw, calc(50vw - 590px), env(safe-area-inset-left, 0px) + 8px, env(safe-area-inset-right, 0px) + 8px); }
 
 * { box-sizing: border-box; min-width: 0; -webkit-tap-highlight-color: transparent; }
 html { scroll-padding-top: 16px; -webkit-text-size-adjust: 100%; }
@@ -68,7 +68,9 @@ main:focus-visible, #loesung:focus { outline: 0; }
 
 /* ---------- Deckel ---------- */
 .deckel { position: relative; background: var(--kiste); color: var(--auf-kiste); border-bottom: 10px solid var(--kiste-dunkel); overflow: visible; }
-.deckel .innen { padding: 18px var(--rand) 20px; }
+.deckel .innen { padding: calc(18px + env(safe-area-inset-top, 0px)) var(--rand) 20px; }
+/* Hat eine Farbe, malt aber nichts: Das iPhone liest nur die Farbe aus (mehr dazu in index.html) */
+.oberkante { position: fixed; z-index: 9; top: 0; left: 0; right: 0; height: 12px; pointer-events: none; background-color: var(--kiste); -webkit-background-clip: text; background-clip: text; }
 .name { font-size: 34px; line-height: 1; }
 .unter { font-size: 16px; margin-top: 4px; }
 .griff { position: absolute; right: 17%; bottom: 0; width: clamp(112px, 22vw, 200px); display: block; }

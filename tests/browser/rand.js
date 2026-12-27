@@ -1,0 +1,10 @@
+// Prüft Abstände zum Bildschirmrand (iPhone), den Farbstreifen oben und das App-Symbol
+const {chromium,devices}=require('playwright');const path=require('path');const U='file://'+path.join(__dirname,'..','..','index.html');let bad=0;const ok=(n,c,x='')=>{if(!c)bad++;console.log((c?'OK   ':'FEHLER ')+n,x)};
+(async()=>{const b=await chromium.launch();const c=await b.newContext({...devices['iPhone 13'],defaultBrowserType:undefined,deviceScaleFactor:1,colorScheme:'dark'});const p=await c.newPage();const cdp=await c.newCDPSession(p);
+const rand=async o=>cdp.send('Emulation.setSafeAreaInsetsOverride',{insets:o});await rand({top:0,bottom:34,left:0,right:0});await p.goto(U);
+const r=await p.evaluate(()=>{const l=document.querySelector('.leiste .knopf').getBoundingClientRect(),o=document.querySelector('.oberkante'),s=getComputedStyle(o),b=o.getBoundingClientRect(),t=document.elementsFromPoint(innerWidth/2,4);return{unten:innerHeight-l.bottom,farbe:s.backgroundColor,clip:s.backgroundClip||s.webkitBackgroundClip,b:b.width,w:document.documentElement.clientWidth,h:b.height,pos:s.position}});
+ok('Knöpfe über dem Wischbereich',r.unten>=40,r.unten+' px');ok('Streifen: volle Breite, höher als 10 px, Deckelfarbe',r.b===r.w&&r.h>10&&r.farbe==='rgb(168, 36, 23)'&&r.clip==='text'&&r.pos==='fixed',JSON.stringify(r));
+
+await p.setViewportSize({width:844,height:390});await rand({top:0,bottom:21,left:59,right:59});await p.waitForTimeout(100);const q=await p.evaluate(()=>({l:document.querySelector('h1').getBoundingClientRect().left,x:document.documentElement.scrollWidth-innerWidth}));ok('Querformat: Text neben der Kamera frei',q.l>=59&&q.x<=0,JSON.stringify(q));
+const ic=await p.evaluate(async()=>{const l=document.querySelector('link[rel=apple-touch-icon]');const i=new Image();i.src=l.href;await i.decode();return i.naturalWidth});ok('App-Symbol lesbar',ic===180,ic);
+await b.close();console.log(bad?bad+' Fehler':'ALLES OK');process.exitCode=bad?1:0})().catch(e=>{console.error(e);process.exit(1)});

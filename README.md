@@ -16,7 +16,7 @@ Freie Web-App für praktisches Erfahrungswissen. Stand: Etappe 5 (Karten, Suche,
 | `stil.css` | Aussehen: Farben, Schrift, Abstände |
 | `sw.js` | Helfer im Hintergrund: hält alle Dateien auf dem Gerät bereit |
 | `offline.js` | Meldet den Helfer an |
-| `manifest.json`, `symbole/` | Name und Symbol für den Home-Bildschirm |
+| `manifest.json`, `apple-touch-icon.png`, `symbole/` | Name und Symbol für den Home-Bildschirm |
 | `app.js` | Programm: Ansichten zeigen, auf Tippen reagieren |
 | `tests/` | Prüflisten: `node tests/suche.test.js`, `node tests/regeln.test.js`, `node tests/offline.test.js` |
 | `tests/browser/` | Tests im echten Browser, brauchen zusätzlich Playwright |

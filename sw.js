@@ -13,7 +13,7 @@ const LAGER = "kniffkiste-lager";
 const DATEIEN = [
   "index.html", "schriften.css", "stil.css", "manifest.json",
   "kniffe.js", "bilder.js", "regeln.js", "daten.js", "suche.js", "formular.js", "offline.js", "app.js",
-  "symbole/symbol-180.png", "symbole/symbol-192.png", "symbole/symbol-512.png"
+  "apple-touch-icon.png", "symbole/symbol-192.png", "symbole/symbol-512.png"
 ];
 
 /* Holt alle Dateien und tauscht aus, was sich geändert hat.
